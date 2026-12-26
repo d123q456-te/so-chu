@@ -1,0 +1,27 @@
+CÀI APP SỔ CHỮ (làm trên máy tính, khoảng một lần duy nhất)
+
+A. FIREBASE (nơi lưu tiến độ)  https://console.firebase.google.com
+ 1. Tạo project mới (đặt tên tuỳ ý, không cần bật Google Analytics).
+ 2. Security > Authentication > Get started > Sign-in method > bật Email/Password > Save.
+ 3. Databases & Storage > Firestore > Create database > chọn Standard, vị trí asia-southeast1 (Singapore), Production mode > Create.
+ 4. Mở tab Rules, xoá hết, dán nội dung file firestore.rules > Publish.
+ 5. Bánh răng Project settings > Your apps > biểu tượng Web </> > đặt tên > Register app.
+    Sao chép đoạn firebaseConfig (apiKey, authDomain, projectId, appId).
+ 6. Mở file config.js trong thư mục này bằng Notepad, điền 4 giá trị đó vào giữa dấu ngoặc kép, rồi lưu.
+
+B. GITHUB (nơi đặt web)  https://github.com
+ 1. Tạo tài khoản, bấm New repository, đặt tên so-chu, chọn Public > Create.
+ 2. Bấm "uploading an existing file", kéo TẤT CẢ file và thư mục net vào (kéo nội dung bên trong, không kéo thư mục ngoài) > Commit changes.
+ 3. Settings > Pages > Source: Deploy from a branch > Branch: main, / (root) > Save.
+ 4. Đợi vài phút. Địa chỉ app: https://TÊN-CỦA-BẠN.github.io/so-chu/
+
+C. CÀI LÊN ĐIỆN THOẠI
+ - Android: mở địa chỉ bằng Chrome > menu ⋮ > Cài đặt ứng dụng / Thêm vào Màn hình chính.
+ - iPhone: mở bằng Safari > Chia sẻ > Thêm vào MH chính.
+
+D. CHUYỂN TIẾN ĐỘ (một lần)
+ 1. Trang "Sổ chữ tiếng Trung" trên claude.ai > Cài đặt > Tải bản sao lưu.
+ 2. App mới > Cài đặt > Tạo tài khoản (email + mật khẩu) > Khôi phục từ file.
+ 3. Máy tính: mở cùng địa chỉ, đăng nhập cùng email.
+
+Sau khi tạo xong tài khoản, có thể tắt việc người khác đăng ký: Authentication > Settings > User actions > bỏ chọn "Enable create (sign-up)".
