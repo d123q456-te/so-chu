@@ -1,27 +1,88 @@
-CÀI APP SỔ CHỮ (làm trên máy tính, khoảng một lần duy nhất)
+CÀI APP SỔ CHỮ TIẾNG TRUNG — HƯỚNG DẪN CHI TIẾT
 
-A. FIREBASE (nơi lưu tiến độ)  https://console.firebase.google.com
- 1. Tạo project mới (đặt tên tuỳ ý, không cần bật Google Analytics).
- 2. Security > Authentication > Get started > Sign-in method > bật Email/Password > Save.
- 3. Databases & Storage > Firestore > Create database > chọn Standard, vị trí asia-southeast1 (Singapore), Production mode > Create.
- 4. Mở tab Rules, xoá hết, dán nội dung file firestore.rules > Publish.
- 5. Bánh răng Project settings > Your apps > biểu tượng Web </> > đặt tên > Register app.
-    Sao chép đoạn firebaseConfig (apiKey, authDomain, projectId, appId).
- 6. Mở file config.js trong thư mục này bằng Notepad, điền 4 giá trị đó vào giữa dấu ngoặc kép, rồi lưu.
+Làm trên máy tính trước. Sau khi đăng app, bạn có thể cài app trên điện thoại và máy tính.
 
-B. GITHUB (nơi đặt web)  https://github.com
- 1. Tạo tài khoản, bấm New repository, đặt tên so-chu, chọn Public > Create.
- 2. Bấm "uploading an existing file", kéo TẤT CẢ file và thư mục net vào (kéo nội dung bên trong, không kéo thư mục ngoài) > Commit changes.
- 3. Settings > Pages > Source: Deploy from a branch > Branch: main, / (root) > Save.
- 4. Đợi vài phút. Địa chỉ app: https://TÊN-CỦA-BẠN.github.io/so-chu/
+LƯU Ý VỀ BỘ TỆP
+- Bộ này đã có icon-192.png và icon-512.png đúng tên mà app/manifest/service worker đang gọi.
+- 49 từ mặc định cùng dữ liệu thứ tự nét của các chữ trong 49 từ đã được nhúng trong index.html.
+- Bộ tệp tải lên chưa có thư mục net. Vì vậy, chữ Hán mới ngoài 49 từ có sẵn có thể không có dữ liệu thứ tự nét để luyện viết. Các phần học/ôn và đồng bộ không phụ thuộc thư mục net.
 
-C. CÀI LÊN ĐIỆN THOẠI
- - Android: mở địa chỉ bằng Chrome > menu ⋮ > Cài đặt ứng dụng / Thêm vào Màn hình chính.
- - iPhone: mở bằng Safari > Chia sẻ > Thêm vào MH chính.
+A. TẠO FIREBASE (lưu tài khoản và đồng bộ tiến độ)
+1. Mở https://console.firebase.google.com và đăng nhập tài khoản Google.
+2. Chọn Add project / Tạo dự án. Đặt tên, ví dụ so-chu, rồi làm theo hướng dẫn. Google Analytics không cần bật cho app này.
+3. Trong dự án, vào Authentication (hoặc Security > Authentication) > Get started.
+4. Mở Sign-in method / Nhà cung cấp đăng nhập, chọn Email/Password, bật Email/Password rồi Save.
+5. Vào Databases & Storage > Firestore Database > Create database.
+6. Chọn Standard edition. Chọn vị trí asia-southeast1 (Singapore) nếu còn lựa chọn. Vị trí database không đổi được sau khi tạo, nên kiểm tra kỹ trước khi bấm Create.
+7. Chọn Production mode rồi Create.
+8. Mở tab Rules. Xoá nội dung hiện có, dán nguyên văn nội dung file firestore.rules trong bộ app, rồi bấm Publish.
+   Quy tắc này chỉ cho phép tài khoản đã đăng nhập đọc/ghi đường dẫn users/<UID>/data của chính tài khoản đó.
+9. Bấm bánh răng Project settings > General > Your apps. Chọn biểu tượng Web </> để đăng ký ứng dụng web. Đặt tên ví dụ so-chu-web; không cần bật Firebase Hosting.
+10. Sau khi đăng ký, Firebase hiện đối tượng firebaseConfig. Chỉ lấy 4 giá trị apiKey, authDomain, projectId, appId.
+11. Mở config.js bằng Notepad. Thay phần rỗng giữa dấu ngoặc kép bằng 4 giá trị đã lấy, giữ nguyên dấu phẩy và dấu ngoặc. Ví dụ cấu trúc:
 
-D. CHUYỂN TIẾN ĐỘ (một lần)
- 1. Trang "Sổ chữ tiếng Trung" trên claude.ai > Cài đặt > Tải bản sao lưu.
- 2. App mới > Cài đặt > Tạo tài khoản (email + mật khẩu) > Khôi phục từ file.
- 3. Máy tính: mở cùng địa chỉ, đăng nhập cùng email.
+window.FIREBASE_CONFIG = {
+  apiKey: "GIÁ_TRỊ_API_KEY",
+  authDomain: "TEN_DU_AN.firebaseapp.com",
+  projectId: "TEN_DU_AN",
+  appId: "GIÁ_TRỊ_APP_ID"
+};
 
-Sau khi tạo xong tài khoản, có thể tắt việc người khác đăng ký: Authentication > Settings > User actions > bỏ chọn "Enable create (sign-up)".
+12. Lưu file config.js. Không gửi mật khẩu tài khoản Firebase hoặc khoá Admin SDK cho bất kỳ ai. firebaseConfig của ứng dụng web là cấu hình công khai; quyền đọc/ghi dữ liệu được bảo vệ bằng Firebase Authentication và Firestore Rules.
+
+B. ĐƯA APP LÊN GITHUB PAGES
+1. Mở https://github.com và đăng nhập/tạo tài khoản.
+2. Bấm New repository. Đặt Repository name là so-chu. Chọn Public rồi Create repository.
+3. Trong repo mới, bấm Add file > Upload files (hoặc uploading an existing file).
+4. Giải nén bộ app. Mở thư mục vừa giải nén, chọn TẤT CẢ tệp bên trong rồi kéo vào trang Upload files. Không kéo nguyên thư mục bao ngoài. Sau khi tải lên, index.html, config.js, manifest.webmanifest và sw.js phải nằm ngay ở thư mục gốc của repo.
+5. Kéo xuống, bấm Commit changes.
+6. Vào Settings > Pages.
+7. Trong Build and deployment, chọn Source: Deploy from a branch. Chọn Branch: main và Folder: /(root), sau đó Save.
+8. Đợi GitHub hoàn tất xuất bản. Địa chỉ có dạng https://TÊN-GITHUB-CỦA-BẠN.github.io/so-chu/ . Thay TÊN-GITHUB-CỦA-BẠN bằng tên tài khoản GitHub của bạn.
+
+C. KIỂM TRA TRÊN MÁY TÍNH TRƯỚC
+1. Mở địa chỉ GitHub Pages ở trên bằng Chrome hoặc Edge.
+2. Vào mục Cài đặt của app. Phần Tiến độ phải hiển thị khu vực đăng nhập. Nếu báo "Chưa gắn Firebase", hãy kiểm tra config.js đã điền 4 giá trị và đã Commit lên GitHub chưa.
+3. Bấm Tạo tài khoản. Nhập email của bạn và mật khẩu ít nhất 6 ký tự. Tài khoản được tạo trong Firebase Authentication.
+4. Sau khi đăng nhập, chờ trạng thái đổi thành "Đã đồng bộ...". Có thể bấm Đăng xuất rồi đăng nhập lại để kiểm tra.
+5. Học thử một vài thẻ, tải bản sao lưu về máy để có thêm một bản dự phòng.
+
+D. CHUYỂN TIẾN ĐỘ TỪ TRANG CLAUDE
+1. Trên trang Sổ chữ tiếng Trung cũ ở Claude, vào Cài đặt > Tải bản sao lưu. Lưu file JSON về máy; không đổi nội dung file.
+2. Mở app GitHub Pages mới bằng cùng trình duyệt hoặc điện thoại.
+3. Vào Cài đặt > đăng nhập/tạo tài khoản bằng email bạn muốn dùng lâu dài.
+4. Chọn Khôi phục từ file, chọn file JSON vừa tải từ trang cũ.
+5. Đợi app báo đã khôi phục và trạng thái đồng bộ hoàn tất. Kiểm tra vài từ đã học, số từ tự thêm và tiến độ ôn.
+6. Chỉ coi việc chuyển dữ liệu hoàn tất sau khi thấy tiến độ đúng trên app mới và sau khi đăng nhập cùng email trên thiết bị thứ hai. Giữ lại file sao lưu gốc.
+
+E. CÀI APP LÊN ĐIỆN THOẠI
+Android:
+1. Mở link GitHub Pages bằng Chrome.
+2. Bấm menu ⋮ ở góc trên bên phải.
+3. Chọn Cài đặt ứng dụng / Install app hoặc Thêm vào màn hình chính (tên có thể khác theo máy).
+4. Xác nhận cài. Biểu tượng Sổ chữ sẽ xuất hiện trên màn hình chính.
+
+iPhone:
+1. Mở link bằng Safari.
+2. Bấm nút Chia sẻ.
+3. Chọn Thêm vào Màn hình chính > Thêm.
+
+Để đồng bộ điện thoại với máy tính, cả hai thiết bị đăng nhập cùng một email. Dữ liệu học vẫn được lưu trên thiết bị khi mất mạng; khi có mạng trở lại, app sẽ thử đồng bộ Firebase.
+
+F. KHOÁ ĐĂNG KÝ TÀI KHOẢN MỚI (TUỲ CHỌN)
+Sau khi đã tạo và thử đăng nhập tài khoản của bạn, có thể vào Firebase Authentication > Settings > User actions và tắt Enable create (sign-up). Việc này ngăn người lạ tự tạo tài khoản mới trong dự án. Tài khoản bạn đã tạo vẫn đăng nhập được. Nút Tạo tài khoản trong app có thể vẫn hiện, nhưng thao tác tạo mới sẽ bị Firebase từ chối.
+
+G. NẾU GẶP LỖI
+- "Chưa gắn Firebase": config.js chưa được điền đúng hoặc bản mới chưa được Commit/triển khai.
+- "operation-not-allowed": chưa bật Email/Password trong Authentication.
+- "permission-denied": kiểm tra Firestore Rules đã dán đúng và bấm Publish trong đúng dự án/database.
+- "auth/invalid-credential": kiểm tra email và mật khẩu; nếu chưa có tài khoản thì tạo tài khoản khi chức năng sign-up còn bật.
+- "auth/unauthorized-domain": trong Firebase Authentication, kiểm tra Authorized domains và thêm tên miền GitHub Pages của bạn (dạng TEN-GITHUB-CUA-BAN.github.io, không thêm https:// hay đường dẫn /so-chu/).
+- Mở link nhưng thấy trang cũ/lỗi ngoại tuyến: mở lại khi có mạng, tải lại trang; nếu vừa cập nhật file, thử đóng app hoàn toàn rồi mở lại.
+- Khôi phục file báo không đúng định dạng: giữ nguyên file JSON được xuất từ trang cũ và không xoá dữ liệu cũ. Cần kiểm tra định dạng file sao lưu trước khi tiếp tục.
+
+LIÊN KẾT TÀI LIỆU
+Firebase Email/Password: https://firebase.google.com/docs/auth/web/password-auth
+Firestore Quickstart: https://firebase.google.com/docs/firestore/quickstart
+Firestore locations: https://firebase.google.com/docs/firestore/locations
+GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
